@@ -82,7 +82,7 @@ namespace VitaPresence_CLI
                     else
                     {
                         timer.Enabled = false;
-                        DataListen();
+                        DataListen(iPAddress);
                         client.Dispose();
                     }
                     Thread.Sleep(updateInterval * 1000); // wait before another connect
@@ -95,7 +95,7 @@ namespace VitaPresence_CLI
             }
         }
 
-        private static void DataListen()
+        private static void DataListen(IPAddress vitaIp)
         {
             try
             {
@@ -111,7 +111,7 @@ namespace VitaPresence_CLI
                 }
                 if ((rpc != null && rpc.CurrentPresence == null) || LastGame != title.TitleID)
                 {
-                    rpc.SetPresence(Utils.CreateDiscordPresence(title, time));
+                    rpc.SetPresence(Utils.CreateDiscordPresence(title, time, vitaIp));
 
                     LastGame = title.TitleID;
                 }

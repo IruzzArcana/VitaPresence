@@ -275,7 +275,7 @@ namespace VitaPresence_GUI
                     if (checkMainMenu.Checked == false && (string.IsNullOrEmpty(title.TitleName) || string.IsNullOrEmpty(title.TitleID)))
                         rpc.ClearPresence();
                     else
-                        rpc.SetPresence(PresenceCommon.Utils.CreateDiscordPresence(title, time, stateBox.Text));
+                        rpc.SetPresence(PresenceCommon.Utils.CreateDiscordPresence(title, time, ipAddress, stateBox.Text));
                 }
                 ManualUpdate = false;
                 LastTitleID = title.TitleID;
